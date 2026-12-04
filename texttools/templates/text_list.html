@@ -1,0 +1,38 @@
+{% load custom_tags %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Text Tools</title>
+</head>
+<body>
+    <h1>Text List</h1>
+    <p>
+        Total texts: {% get_total_texts %}
+    </p>
+
+      {% for text in texts %}
+        <hr>
+        <h2>
+            {{ text.title }}
+        </h2>
+        <p>
+            <strong>پیش‌نمایش متن:</strong> {{ text.content|truncate_chars:100 }}
+        </p>
+        <p>
+            <strong>حروف بزرگ:</strong> {{ text.content|capitalize_words }}
+        </p>
+        <p>
+            <strong>تعداد کلمات:</strong> {{ text.content|count_words }}
+        </p>
+        <p>
+            <strong>جایگزینی Django با Python:</strong> {{ text.content|replace_words:"Django,Python" }}
+        </p>
+    {% empty %}
+        <p>No text has been registered.</p>
+    {% endfor %}
+    <hr>
+
+    {% show_recent_texts %}
+
+</body>
+</html>

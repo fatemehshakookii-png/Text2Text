@@ -1,0 +1,10 @@
+<div style="border: 1px solid #000; padding: 10px; margin-top: 20px;">
+    <h3>جدیدترین متن‌ها:</h3>
+    <ul>
+        {% for item in recent_texts %}
+            <li>{{ item.title }} - {{ item.created_at }}</li>
+        {% empty %}
+            <li>هیچ متنی وجود ندارد.</li>
+        {% endfor %}
+    </ul>
+</div>
